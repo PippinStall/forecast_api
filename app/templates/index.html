@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Прогноз температуры</h1>
+
+<form method="get">
+  <label>Город: <input type="text" name="city" value="{{ city }}"></label>
+  <p style="text-align:center; color:#777;">или укажите координаты:</p>
+  <label>Широта: <input type="number" step="0.0001" name="lat" value="{{ lat }}"></label>
+  <label>Долгота: <input type="number" step="0.0001" name="lon" value="{{ lon }}"></label><br>
+  <label>Час: <input type="number" name="hour" min="0" max="23" value="{{ hour }}"></label>
+  <label>Минута: <input type="number" name="minute" min="0" max="59" value="{{ minute }}"></label><br>
+  <button type="submit">Показать прогноз</button>
+</form>
+
+{% if forecasts %}
+<table>
+  <tr>
+    <th>Дата</th>
+    <th>Температура (°C)</th>
+    <th>Скорость ветра (м/с)</th>
+    <th>Направление ветра</th>
+  </tr>
+  {% for f in forecasts %}
+  <tr>
+    <td>{{ f.forecast_date }}</td>
+    <td>{{ f.temperature_celsius }}</td>
+    <td>{{ f.wind_speed_mps or "—" }}</td>
+    <td>
+      {% if f.wind_direction_compass %}
+        {{ f.wind_direction_compass  }}
+      {% else %}
+        —
+      {% endif %}
+    </td>
+    <td>{{ f.forecast_time_utc }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

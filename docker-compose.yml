@@ -1,0 +1,11 @@
+services:
+  forecast_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: forecast_api
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
